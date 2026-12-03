@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreePDF</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1b1d21">
+<meta name="description" content="FreePDF: PDF markup, measurement and page tools that run entirely in your browser.">
+<link rel="apple-touch-icon" href="freepdf-256.png">
+</head>
+<body>
+<div id="app">
+  <header id="menubar"></header>
+  <div id="toolbar"></div>
+  <div id="main">
+    <aside id="sidebar"></aside>
+    <section id="center">
+      <div id="tabs"></div>
+      <div id="panes">
+        <div class="pane on" data-pane="0"><div class="pane-head"></div><div class="viewport" id="viewport" tabindex="0"></div></div>
+        <div class="pane-split" hidden title="Drag to resize"></div>
+        <div class="pane" data-pane="1" hidden><div class="pane-head"></div><div class="viewport" id="viewport2" tabindex="0"></div></div>
+      </div>
+      <div id="welcome" hidden></div>
+      <div id="rz-bottom" class="resizer-h" title="Drag to resize"></div>
+      <div id="markuplist"></div>
+    </section>
+    <aside id="props"></aside>
+  </div>
+  <footer id="statusbar"></footer>
+</div>
+<div id="modal-root"></div>
+<div id="ctxmenu"></div>
+<div id="toast" role="status"></div>
+<div id="busy" hidden><div class="spinner"></div><span></span></div>
+<div id="drop-overlay" hidden><div>Drop PDF files to open them<br><small>Drop images onto a page to place them</small></div></div>
+<script src="vendor/pdf-lib/pdf-lib.min.js"></script>
+<script type="module" src="js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<noscript><div class="fatal">FreePDF needs JavaScript.</div></noscript>
+</body>
+</html>
